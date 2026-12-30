@@ -1,5 +1,6 @@
 from django.db import models
 
+
 # Create your models here.
 
 class Employee(models.Model):
@@ -22,8 +23,10 @@ class Task(models.Model):
     ]
 
     title = models.CharField(max_length=255, verbose_name="Название задачи")
-    parent_task = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, verbose_name= 'Родительская задача')
-    employee = models.ForeignKey(Employee, on_delete=models.SET_NULL, null=True, blank=True, related_name='tasks', verbose_name= 'Исполнитель')
+    parent_task = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True,
+                                    verbose_name='Родительская задача')
+    employee = models.ForeignKey(Employee, on_delete=models.SET_NULL, null=True, blank=True, related_name='tasks',
+                                 verbose_name='Исполнитель')
     deadline = models.DateField(verbose_name='Срок выполнения')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', verbose_name='Статус')
 

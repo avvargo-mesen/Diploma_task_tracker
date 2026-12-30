@@ -1,5 +1,7 @@
 from django.urls import path
-from tracker.views import EmployeeCreateAPIView, EmployeeListAPIView, EmployeeRetrieveAPIView, EmployeeUpdateAPIView, EmployeeDestroyAPIView, TaskCreateAPIView, TaskListAPIView, TaskRetrieveAPIView, TaskUpdateAPIView, TaskDestroyAPIView, BusyEmployeeListAPIView, ImportantTaskListAPIView
+from tracker.views import EmployeeCreateAPIView, EmployeeListAPIView, EmployeeRetrieveAPIView, EmployeeUpdateAPIView, \
+    EmployeeDestroyAPIView, TaskCreateAPIView, TaskListAPIView, TaskRetrieveAPIView, TaskUpdateAPIView, \
+    TaskDestroyAPIView, BusyEmployeeListAPIView, ImportantTaskListAPIView
 
 urlpatterns = [
     path("employee/create/", EmployeeCreateAPIView.as_view(), name='EmployeeCreate'),
