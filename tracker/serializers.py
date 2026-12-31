@@ -31,7 +31,7 @@ class TaskSerializer(serializers.ModelSerializer):
             if self.instance is not None:
                 if self.instance == attrs.get('parent_task'):
                     raise serializers.ValidationError("Задача не может быть связана сама с собой")
-        return attrs
+        return attrs  # словарь с проверенными базовыми полями, присланный пользователем в запросе
 
 
 class EmployeeInProgressTaskSerializer(serializers.ModelSerializer):
